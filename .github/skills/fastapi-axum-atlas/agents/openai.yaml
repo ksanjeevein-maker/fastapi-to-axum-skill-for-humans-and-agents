@@ -1,0 +1,4 @@
+interface:
+  display_name: "FastAPI to Axum Atlas"
+  short_description: "Translate FastAPI patterns into Rust Axum"
+  default_prompt: "Use $fastapi-axum-atlas to explain the target-side pattern, mindset shift, and official references for this task."
