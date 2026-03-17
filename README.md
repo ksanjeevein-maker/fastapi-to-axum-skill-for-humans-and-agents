@@ -1,36 +1,39 @@
 # FastAPI to Axum Skill for Humans and Agents
 
-A backend migration pack for engineers moving API services from FastAPI into Rust with Axum. It covers routing, extraction, shared state, validation, error handling, testing, and async runtime choices.
+A backend migration pack for engineers moving API services from FastAPI into Rust with Axum.
 
-Most migration pain is not syntax. It is the shift from Python runtime convenience to Rust types, extractors, and explicit response boundaries.
+The real value is learning how request parsing, validation, shared state, and error mapping become explicit and type-driven in Rust.
 
-## Best use
+## What makes this repo more useful now
 
-- porting an internal FastAPI service into Rust for latency or resource efficiency
-- teaching backend teams how Pydantic models map to serde structs and extractors
-- rewriting dependency injection habits into shared Axum state and middleware
-- reviewing error-handling and test patterns during a service migration
+- A stronger learning path for self-study and onboarding
+- A worked example that shows the migration or debugging move end to end
+- A mental-model diagram for fast orientation
+- A review checklist for code review or design review
+- Portable agent files for Codex, Copilot, Cursor, and Antigravity
 
-## Core topics
+## Learning path
 
-- routing and extractor-based request parsing
-- Pydantic and validation equivalents with serde and typed structs
-- dependency injection vs shared state and middleware
-- custom error types and `IntoResponse`
-- testing and runtime composition with Tokio
+- Start with routing and extractors instead of dependency injection trees.
+- Then map Pydantic-style request models into serde structs and explicit validation steps.
+- Learn shared state, middleware, and custom error types before porting bigger services.
+- Finish with Tokio execution, testing, and rollout-safe service boundaries.
 
-## Questions this pack should answer well
+## High-signal traps
 
-- What is the Axum equivalent of a FastAPI dependency?
-- How do I port a Pydantic request body model into Rust?
-- How should I model `HTTPException` in Axum?
-- Where should shared database pools or config live in an Axum app?
+- Trying to recreate `Depends` literally instead of using state, middleware, or purpose-built extractors.
+- Treating deserialization and business validation as the same thing.
+- Using one giant app state object that grows into a junk drawer.
+- Relying on ad-hoc tuple responses where an explicit error type would be clearer.
 
-## When not to use this pack
+## Read this next
 
-- framework popularity debates
-- deep Tower internals or hyper server internals
-- non-HTTP protocol design
+- Main portable guide: `AGENTS.md`
+- Decision guide: `docs/decision-guide.md`
+- Worked example: `examples/worked-example.md`
+- Mental-model diagram: `docs/mental-model-map.md`
+- Review checklist: `docs/review-checklist.md`
+- Official references: `official-references.md`
 
 ## Agent formats
 
@@ -40,9 +43,3 @@ Most migration pain is not syntax. It is the shift from Python runtime convenien
 - Cursor rule: `.cursor/rules/fastapi-axum-atlas.mdc`
 - Antigravity-style rule: `.agent/rules/fastapi-axum-atlas.md`
 - Antigravity-style skill: `.agent/skills/fastapi-axum-atlas/`
-
-## Source policy
-
-- Prefer official framework and library docs first.
-- Prefer official GitHub org repos second.
-- Re-check official docs when framework behavior may have changed.

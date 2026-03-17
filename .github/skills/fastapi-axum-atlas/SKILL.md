@@ -35,3 +35,9 @@ Use this skill to answer the practical question, "what is the target-platform wa
 - Make error responses explicit with dedicated error enums or response wrappers.
 - Keep app state small and intentional.
 - Do not transliterate dependency injection trees one-to-one when middleware or state is clearer.
+
+## Extended references
+
+- Read `references/decision-guide.md` when the user needs a migration path or sequence.
+- Read `references/worked-example.md` when a concrete example would help.
+- Read `references/review-checklist.md` when reviewing an implementation or plan.
